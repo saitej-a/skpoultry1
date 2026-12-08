@@ -5,12 +5,13 @@ import PageHeader from "@/components/site/PageHeader";
 import SectionOpener from "@/components/ui/SectionOpener";
 import Reveal from "@/components/motion/Reveal";
 import VideoFacade from "@/components/media/VideoFacade";
-import { videos, instagram } from "@/content/media";
+import ReelCard from "@/components/media/ReelCard";
+import { videos, reels, instagram } from "@/content/media";
 
 export const metadata: Metadata = {
-  title: "Media — trade coverage and factory film",
+  title: "Media — what others say, and our own reels",
   description:
-    "Third-party coverage of Sai Krishna Poultry Equipments from Poultry India exhibitions and regional trade television, plus the company's own Instagram.",
+    "What others say about Sai Krishna Poultry Equipments: coverage from Poultry India exhibitions and regional trade television, plus the company's own Instagram reels.",
   alternates: { canonical: "/media" },
 };
 
@@ -22,13 +23,13 @@ export default function MediaPage() {
     <>
       <PageHeader
         eyebrow="Media"
-        title="Filmed by other people, at our factory."
-        deck="We do not run a YouTube channel, and we are not going to pretend these are ours. Everything below is third-party trade coverage — labelled with the channel that made it."
+        title="What others say."
+        deck="Trade television, exhibition channels and the farms we supply have been filming this company for over a decade. Their films are below, each one credited to the channel that made it — and our own reels sit alongside them."
         meta={[
           { label: "Coverage", value: "5 films" },
+          { label: "Reels", value: `${reels.length} on Instagram` },
           { label: "Earliest", value: "Poultry India 2012" },
           { label: "Latest", value: "16th Poultry India, 2024" },
-          { label: "Own channel", value: "Instagram" },
         ]}
       />
 
@@ -58,6 +59,42 @@ export default function MediaPage() {
         </div>
       </section>
 
+      <section className="border-t border-stone bg-paper py-16 md:py-24">
+        <div className="shell">
+          <SectionOpener
+            eyebrow="Our own reels"
+            title="From the floor, as we post it."
+            deck="Factory walk-throughs, installations and farm handovers — filmed and posted by the company on Instagram. Tap any reel to play it here."
+            align="between"
+          >
+            <a
+              href={instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn border-ink/25 text-ink hover:bg-ink hover:text-paper hover:border-ink"
+            >
+              {instagram.handle} <ArrowUpRight size={15} />
+            </a>
+          </SectionOpener>
+
+          <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {reels.map((reel, i) => (
+              <Reveal key={reel.id} delay={i * 0.04}>
+                <ReelCard reel={reel} />
+              </Reveal>
+            ))}
+          </div>
+
+          <p className="label mt-10 flex flex-wrap gap-x-4 gap-y-2 text-graphite/60">
+            <span>{instagram.followers} followers</span>
+            <span className="text-stone">/</span>
+            <span>Reels embedded from instagram.com</span>
+            <span className="text-stone">/</span>
+            <span>Playback stays on Instagram&rsquo;s servers</span>
+          </p>
+        </div>
+      </section>
+
       <section className="border-t border-stone bg-paper py-16 md:py-20">
         <div className="shell">
           <SectionOpener
@@ -81,41 +118,43 @@ export default function MediaPage() {
         </div>
       </section>
 
-      <section className="border-t border-stone bg-paper py-16 md:py-24">
+      <section className="border-t border-stone bg-paper py-16 md:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="label text-graphite">Our own channel</p>
-            <h2 className="h2 mt-4 text-ink">Instagram, run by the company.</h2>
-            <p className="deck mt-5">
-              Reels from the factory floor and from EC installations — the only
-              first-party video the company publishes.
+          <div className="lg:col-span-7">
+            <p className="label text-graphite">What others say</p>
+            <h2 className="h2 mt-4 max-w-[22ch] text-ink">
+              Filmed by the trade, quoted by the farms.
+            </h2>
+            <p className="deck mt-5 max-w-[52ch]">
+              Exhibition channels film the stand, business television films the
+              factory, and customers film the sheds once the birds are in. That
+              is the record below — kept as it was published, not re-edited.
             </p>
-            <a
-              href={instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ink mt-8"
-            >
-              {instagram.handle} <ArrowUpRight size={14} />
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ink"
+              >
+                {instagram.handle} <ArrowUpRight size={14} />
+              </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <div className="border border-stone p-6 md:p-8">
               <p className="label text-graphite">On attribution</p>
               <p className="mt-4 text-[15px] leading-relaxed text-ink/85">
-                These films were made by HYBIZTV HD, H5tv and other trade
-                channels — not by SKPE. They are embedded from YouTube and play
-                from YouTube&rsquo;s servers, so nothing is rehosted here and the
-                original publisher keeps the view.
+                The films on this page were made by HYBIZTV HD, H5tv and other
+                trade channels — not by SKPE. Each card names the channel that
+                made it and links back to the original upload.
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-ink/85">
-                If a video is taken down, the card links out to the original
-                instead of showing an empty frame.
-              </p>
-              <p className="mt-4 text-sm text-graphite">
-                {instagram.followers} followers on Instagram &middot; posted by
-                the company
+                Videos play from YouTube&rsquo;s servers and reels from
+                Instagram&rsquo;s, so nothing is rehosted here and the original
+                publisher keeps the view. If a film is taken down, the card links
+                out instead of showing an empty frame.
               </p>
             </div>
           </div>

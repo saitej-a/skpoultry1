@@ -10,12 +10,13 @@ import SectionOpener from "@/components/ui/SectionOpener";
 import Button from "@/components/ui/Button";
 import CategoryIndex from "@/components/products/CategoryIndex";
 import VideoFacade from "@/components/media/VideoFacade";
+import ReelCard from "@/components/media/ReelCard";
 import HeroBackdrop from "@/components/site/HeroBackdrop";
 import ProductRibbon from "@/components/site/ProductRibbon";
 
 import { site, stats, waLink } from "@/lib/site";
 import { testimonials, ecAreas, leadership } from "@/content/company";
-import { videos } from "@/content/media";
+import { videos, reels } from "@/content/media";
 
 export default function HomePage() {
   return (
@@ -351,8 +352,8 @@ export default function HomePage() {
         <div className="shell">
           <SectionOpener
             eyebrow="On film"
-            title="Filmed at the factory, by other people."
-            deck="We do not run an official YouTube channel. Everything below is third-party trade coverage, and it is labelled as such."
+            title="What others say."
+            deck="Trade television and exhibition channels have filmed this factory for over a decade — and our own reels come straight from the shop floor. Every film is credited to whoever made it."
             align="between"
           >
             <Button href="/media" variant="outline" icon={<ArrowUpRight size={15} />}>
@@ -381,6 +382,30 @@ export default function HomePage() {
                 />
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Reels ──────────────────────────────────────────────── */}
+      <section className="border-t border-stone bg-paper py-20 md:py-28">
+        <div className="shell">
+          <SectionOpener
+            eyebrow="Reels"
+            title="From the floor, as we post it."
+            deck="Factory walk-throughs, EC installations and farm handovers — filmed and posted by the company on Instagram."
+            align="between"
+          >
+            <Button href="/media" variant="outline" icon={<ArrowUpRight size={15} />}>
+              All media
+            </Button>
+          </SectionOpener>
+
+          <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {reels.slice(0, 4).map((reel, i) => (
+              <Reveal key={reel.id} delay={i * 0.05}>
+                <ReelCard reel={reel} compact />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

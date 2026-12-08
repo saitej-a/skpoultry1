@@ -10,8 +10,9 @@ export type Video = {
 };
 
 /**
- * Every video below is third-party trade coverage of SKPE.
- * SKPE does not operate an official YouTube channel, and the site says so.
+ * Every video below is trade coverage of SKPE made by someone else —
+ * exhibition channels and regional business television. The card names the
+ * channel that made it and links back to the original upload.
  */
 export const videos: Video[] = [
   {
@@ -66,6 +67,79 @@ export const instagram = {
   followers: "5,200+",
   note: "Reels from the factory floor and from EC installations, posted by the company itself.",
 };
+
+export type Reel = {
+  id: string;
+  /** Instagram shortcode — the "code" part of instagram.com/reel/<code>/ */
+  code: string;
+  title: string;
+  published: string;
+  poster: string;
+  note: string;
+};
+
+/**
+ * Public reels from the company's own Instagram account, embedded from
+ * instagram.com. Poster frames are the reels' own cover images.
+ */
+export const reels: Reel[] = [
+  {
+    id: "factory-floor",
+    code: "DV3YsUWibYg",
+    title: "Inside the factory",
+    published: "March 2026",
+    poster: "/reels/DV3YsUWibYg.jpg",
+    note: "Quality, hygiene and efficiency on the line — and how the range is kept in steady supply for farms.",
+  },
+  {
+    id: "four-ec-sheds",
+    code: "DYrdfBRJx4B",
+    title: "Four EC sheds, one village",
+    published: "May 2026",
+    poster: "/reels/DYrdfBRJx4B.jpg",
+    note: "Walked through a four-shed EC installation at Chegunta, Mahbubnagar — feeders, cooling and full farm fit-out.",
+  },
+  {
+    id: "ec-farm-complete",
+    code: "DbdgU7YJ_RM",
+    title: "Everything an EC farm needs",
+    published: "July 2026",
+    poster: "/reels/DbdgU7YJ_RM.jpg",
+    note: "Feeding, watering, climate control, cooling pads, ventilation, cages and infrastructure in one supply.",
+  },
+  {
+    id: "customers",
+    code: "Da293KxpFJu",
+    title: "The people who buy from us",
+    published: "July 2026",
+    poster: "/reels/Da293KxpFJu.jpg",
+    note: "Installations, returning customers and farm feedback, collected from the farms we supply.",
+  },
+  {
+    id: "full-range",
+    code: "DVlVXR1kZml",
+    title: "The full range, in one place",
+    published: "March 2026",
+    poster: "/reels/DVlVXR1kZml.jpg",
+    note: "From drinking and feeding systems to ventilation, cooling and housing — the range on the floor.",
+  },
+  {
+    id: "range-end-to-end",
+    code: "DSDE0uQEpDs",
+    title: "Complete setups, not parts",
+    published: "December 2025",
+    poster: "/reels/DSDE0uQEpDs.jpg",
+    note: "Turbo chick feeders, automatic feeding and drinking systems, vaccinators and the supporting range.",
+  },
+];
+
+export function instagramReel(code: string) {
+  return `https://www.instagram.com/reel/${code}/`;
+}
+
+export function instagramEmbed(code: string) {
+  return `https://www.instagram.com/reel/${code}/embed/`;
+}
 
 export function youtubeThumb(id: string) {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
