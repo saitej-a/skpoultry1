@@ -30,6 +30,7 @@ const HOLD = 6000;
 
 export default function HeroBackdrop() {
   const [index, setIndex] = useState(0);
+  const [showVideo, setShowVideo] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -66,6 +67,23 @@ export default function HeroBackdrop() {
           </div>
         );
       })}
+
+      {showVideo && (
+        <video
+          autoPlay
+          muted
+          playsInline
+          aria-hidden="true"
+          onEnded={() => setShowVideo(false)}
+          onError={() => setShowVideo(false)}
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source
+            src="/videos/Chick_growing_into_adult_hen_a062716f_1080p.mp4"
+            type="video/mp4"
+          />
+        </video>
+      )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/35" />
     </div>

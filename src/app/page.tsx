@@ -22,10 +22,10 @@ export default function HomePage() {
   return (
     <>
       {/* ── Hero ───────────────────────────────────────────────── */}
-      <section className="relative isolate min-h-[94svh] overflow-hidden bg-ink text-paper">
+      <section className="relative isolate min-h-svh overflow-hidden bg-ink text-paper">
         <HeroBackdrop />
 
-        <div className="relative flex min-h-[94svh] flex-col">
+        <div className="relative flex min-h-svh flex-col">
           <div className="pt-[76px] md:pt-[88px]">
             <ProductRibbon />
           </div>
